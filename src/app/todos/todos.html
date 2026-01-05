@@ -1,0 +1,19 @@
+<div class="todos">
+    <input type="text" placeholder="Add a new todo..." class="border-2 border-blue-400 m-2 p-2" 
+    (keyup)="newTodoTitle.set($event.target.value)" [value]="newTodoTitle()" /> 
+    <button class="border bg-gray-400 m-2 p-2 hover:bg-blue-400" (click)="onAddTodo()">Add Item</button>
+    <div class="mt-2 text-left">
+        <ul>
+            @for (item of todoService.todos; track $index) {
+                <li class="border-b border-gray-300 p-2">
+                    <div class="flex justify-between">
+                        <div class="text-left">
+                            <span class="" [class.line-through]="item.completed">{{ item.title }}</span>
+                        </div>  
+                        <input type="checkbox" [checked]="item.completed" (change)="onMarkCompleted(item.id)" />
+                    </div>
+                </li>
+            } 
+        </ul>
+    </div>
+</div>
